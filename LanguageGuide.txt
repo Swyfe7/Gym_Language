@@ -1,0 +1,44 @@
+You can either do:
+
+Reps Var1(value); 
+or
+Reps var2 = value;
+
+Weight Var3(value);
+or 
+Weight Var4 = value;
+
+
+
+You can also create a Muscle variable which will allow you to print whats in reps as well as whats in weight
+
+Muscle output;
+
+then you do
+
+output.printReps(repsvar) or output.printweight;
+
+You can do 
+
+var1 + var2;
+
+you can also do 
+
+var1 + 10;
+
+works with all operators + - * and /
+
+
+you can make comparisons such as ==, >, and <
+
+This means you can compare variables using if statements and switch statements
+
+Theres also a Log to track progress
+
+Log input;
+
+input.readReps(reps var) or input.readWeight(weight var)
+
+
+
+

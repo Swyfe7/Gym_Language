@@ -1,0 +1,14 @@
+# ninja log v7
+53	1302	8191944730900876	CMakeFiles/cli_app.dir/src/main.cpp.obj	bd9c2b5de02aa7e1
+32	1515	8191947105340865	CMakeFiles/Dev_Language.dir/src/main.cpp.obj	67f08edba85a9e29
+64	1620	8191947105586636	CMakeFiles/Dev_Language.dir/src/Reps.cpp.obj	1828fb8c7c4448de
+55	1633	8191947105550462	CMakeFiles/Dev_Language.dir/src/Muscle.cpp.obj	4fbd78468601a467
+43	1670	8191947105391640	CMakeFiles/Dev_Language.dir/src/Weight.cpp.obj	7cf1d962f37c48ab
+29	1389	8191949555764448	CMakeFiles/Dev_Language.dir/src/Log.cpp.obj	442e06a702e7c3f6
+38	1541	8191949555864894	CMakeFiles/Dev_Language.dir/src/Memory.cpp.obj	4a2b8fb218d90351
+34	1408	8191950941345342	CMakeFiles/Dev_Language.dir/src/Gym.cpp.obj	630c0ba8a87cf3d5
+24	1579	8191950941345342	CMakeFiles/Dev_Language.dir/src/Cpu.cpp.obj	360d5996d850adc1
+1580	1780	8191950956752859	Dev_Language.exe	2a0fa01ce173d14a
+33	1622	8191955634385290	CMakeFiles/Dev_Language.dir/src/Cpu.cpp.obj	360d5996d850adc1
+24	4621	8191955634284918	CMakeFiles/Dev_Language.dir/src/main.cpp.obj	67f08edba85a9e29
+4623	4827	8191955680289890	Dev_Language.exe	2a0fa01ce173d14a

@@ -1,0 +1,157 @@
+my theme is Gym and it will include a Reps objects for integers, A weight object for floats, and a sets object that also
+uses integers. 
+
+Memory class:
+
+My memory class has one private map of strings and an accumulator integer.
+
+It has a write function that writes to a new address and returns that address and another write that overwrites a value
+into whatever address was requested. It has a read function thats job is to return a value that is in the key of the string map.
+
+It has a member function called write that returns an integer and takes in a string. This function first makes a temporary integer variable and assigns the accumulator to it. It will then use that value to make a new key and value and assign the value that was taken in to it. Then it will increment the accumulator then it will return the value of the newly created index that came from the accumulator
+
+It has a member function called write that is overloaded by returning void or nothing but this time it takes in both an integer and a string. This function will use the requested index given to it using .at to overwrite existing memory.
+
+It also has a member function called read that returns a string and takes in an integer that will be used to grab 
+whatever is at that address by returning the string
+
+Cpu class:
+
+NOTE: Before you begin reading, i need to let you know that the F after a function name means Float. 
+
+My Cpu has one private vector of integers that simulate registers, it has another private vector of doubles that simulates float registers and it has one private static variable(meaning it is
+only created once) that is a pointer to a memory object called ram. 
+
+it has a default constructor that gives the registers 3 slots in the vector of integers. It also gives the float registers 3 slots.
+
+The cpu has 4 store functions one will store memory into a new address and return that address while the other store function will overwrite an existing address. It has a load function thats job is loading data. another function called add that will add whats in register 0 and 1. The setmemory function is used to connect Gym to cpu. getRegister is a getter function and setRegister is a setter function.
+
+It has a member function called store that returns an integer. This function creates an integer variable called index.
+Then it calls the write member function(The one that takes in a string and returns an integer) in Memory converting
+whatever is in register 0 to a string which will then be sent to write as a string then because that write function 
+returns an integer thats the memory address it will be assigned to the index that is then returned to whatever the 
+calling function is. It has another store called int storeF that does pretty much the same thing except it works with doubles and the float register. 
+
+It has another member function that is overloaded called store that returns nothing or void and takes in an integer that
+represents the index. It will use this index and use the ram object pointer to call the Memory function called write(The 
+one that returns nothing but takes in both an integer and a string and overwrites whatever is at that index)and sends it
+the index that was taken in as convert whatever in register 0 to a string to also send it to that write function.
+It has another store function that does the same thing but works with floats instead called void storeF taking in an integer
+
+It has 2 other load functions that return nothing or void and take in 2 integers one is the address and
+one is the register number. First it uses an if statement to check whether the register number being accessed is valid,
+if its not it prints an error then returns(meaning it will exit the function). Then in a try block it will first create a
+string variable then that string variable will equal whatever is returned from the ram Memory pointer's read function 
+which is sent the address that was given to this function. it will then create an integer variable and that integer 
+variable will equal a converted string to integer function and the string used came from the read function from before.
+Then that integer variable will be assigned to the register number that was sent to this function. There are two catch 
+cases one will use invalid_arguments that will print an error stating that its a non valid numeric string. The other 
+catch case out_of_range will be used and then the printed statement will say that that memory address is out of bounds.
+It has another function that does the same 
+It has another member function called add which returns nothing or void and takes in nothing as well. All this function
+does is add what is in register 1 and 2 and store the value into register 3. another function for floats
+
+There are 6 other functions that are for * / and - for both floats and integers
+
+There are 3 comparison cpu functions that compare whats in register 1 and 2 and then assign register 3 to either 1 for true and 0 for false. There are 3 more that handle floats
+
+The loadF function does the same exact thing taking the same exact steps but works with floats and double registers instead of integers
+
+It has another member function called setMemory which will return nothing or void and takes in a memory pointer. This
+memory pointer will be sent from the Gym class that creates a static memory object there. This function will take that
+pointer and assign it to the pointer in Cpu.
+
+It has another member function called getRegister that returns an integer and takes in an integer. The function will use
+an if statement to check if the register number requested is valid and if it is it will return that register but if its
+not it will print an out of bounds error and return -1.
+
+It has another getRegister function but this one returns the float register
+
+Has another function that does the same thing but works with floats/doubles.
+
+It has another member function called setRegister that returns nothing or void and takes in 2 integers one represents a
+register and one represents the value that the register will be set to. It will use an if statement to make sure that the
+requested register is valid and if it is it will set whatever is in that requested register to the value.
+
+
+
+Gym class:
+
+My Gym class creates 2 static variables one for Cpu and one for memory and one integer variable for place in memory that will be inherited by other classes. These static variables where the official objects that are only
+created once will be created. These 2 represent 1 Cpu and 1 Memory.
+
+The Gym class will have one member function that will be used to get the Cpu as well as memory and another called getplace in memory to get place in memory.
+
+It has a static member function called getCpu that returns a Cpu pointer. This function will first check to see if memory
+has been connected and if its not it will send the address of it so that memory can be connected using setMemory and then
+it will set the static bool variable to true indicating that memory has been connected. Because the bool is static it 
+means the variable saves its value between calls. Then it will return the address of cpu.
+
+int getplaceinmemory is just a get function that will be inherited by Reps and Weight
+
+Reps class:
+
+Reps class will inherit from Gym
+
+This is my reps class datatype and it will represent integers.
+
+it has a default contructor that will run if the user doesnt give it a value and will set it to 0 as well as a non default contructor that will run if the user gives it a value. It has an overloaded + operator in order to add the objects. It has a getPlaceinmem member function that will return the place in memory of the object. It has an overloaded equals operator so you can use = to assign reps objects to other reps objects.
+
+It has a default constructor. First it calls gyms getCpu using the scope resolution operator and the reason this works is
+because I made the function getCpu a static function. Once it calls getCpu it uses the Cpu address it receives and calls 
+setRegister to set register 0 to 0. Then it will call the gyms getCpu to store the reps object into memory and then the
+placeinmemory of the current object would be to whatever address it receives from store.
+
+It has a nondefault constructor that recieves an integer which is the value the user wants that object to equal. It uses
+the same exact steps as the default consructor only difference is the value is sent to setRegister instead of the default
+value 0.
+It has an overloaded operator that returns a reps object. First it will call getCpu from gym to then call load and send
+it this objects place in memory and load it into register 1 and also call load on the second objects place in memory and
+load it into register 2. Then it will call getcpu and call the add function to add register one and two and store it in
+register three. Then it will call getCpu calling the getRegister function requesting register 3 and storing it in an
+integer variable. Then it will return a reps object that receives the integer variable we just stored.
+
+It has a member function called getplaceinmem that returns an integer and all this function does is return the place in
+memory.
+
+
+
+It has an overloaded operator that returns a reps object. It receives a const reference for a reps object. It will call
+getCpu in gym to get the cpu and then call load sending it place in memory of the object thats not this object and as
+well as 0 to load that place in memory into register 0. Then it will use getCpu to call the function store sending it 
+this objects place in memory. Then it will return this object.
+
+
+The class has 6 other overloaded operators they all use the same exact methods except they call the different functions in cpu like multiply add and divide
+
+Weight class:
+This class handles floats/double values. Will follow the exact same steps as in Reps but will call the float cpu functions instead.
+
+Muscle class:
+
+This class will be my output class
+
+This class will have no private data
+
+It has a member function that will print the reps object received.
+
+It has a member function called printReps that takes in a reference to a reps object. First it will store the 
+placeinmemory of the object it receives into an integer variable. Then it will call the Gyms getCpu function to get the 
+cpu and then call the load function sending it the placeinmemory of the object as well as 0 for the register number. 
+Then it will call the getCpu function which will call getRegister and send it 0 to receive register 0 and put it into an 
+integer variable. Then i used std::cout put the string "Current Reps: " and the integer varaible that was received from 
+register 0.
+
+printweight will do the same exact thing but will use the float versions of cpu functions instead.
+
+
+
+Log class:
+
+This is my input class
+
+It has 2 functions readweight and readReps. 
+
+readReps will first initialize an int to 0 then it will grab user input using cin then after that it will check whether the value is valid using cin.fail() and will print an error message if invalid. Then it will set register0 to userinput. It will then store the value
+
+readWeight does the same thing but instead of working with integers it works with floats
